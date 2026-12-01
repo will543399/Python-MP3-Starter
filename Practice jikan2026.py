@@ -13,9 +13,10 @@ anime_list = data["data"]   # a list of 25 anime (each one is a dictionary)
 # ------------------------------------------------------------
 
 def titleprinting():
-    for i in range(len(anime_list)):
-        if data["score"]>9.0:
-            print(data["name"],data["score"])
+    for data in anime_list:
+        if data["score"]>9:
+            print(data["title"],data["score"])
+titleprinting()
 
 
     
@@ -28,7 +29,15 @@ def titleprinting():
 # in the list. Round the answer to 2 decimal places.
 # ------------------------------------------------------------
 
-
+def average():
+    for data in anime_list:
+        total=0
+        tot=0
+        tot==data["score"]
+        total+=tot
+    total/len(anime_list)
+    print(total)
+average()
 
 
 # ------------------------------------------------------------
