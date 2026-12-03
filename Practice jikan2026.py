@@ -11,7 +11,6 @@ anime_list = data["data"]   # a list of 25 anime (each one is a dictionary)
 # Print the title and score of every anime with a score
 # greater than 9.0. Then print how many there were.
 # ------------------------------------------------------------
-'''
 def titleprinting():
     for data in anime_list:
         if data["score"]>9:
@@ -19,7 +18,7 @@ def titleprinting():
 titleprinting()
 
 
-    '''
+
 
 
 
@@ -45,11 +44,9 @@ average()
 # Hint: look closely at the "episodes" values. Does every
 # anime have a number?
 # ------------------------------------------------------------
-'''
 def titleprinting():
     
     greatest=0
-    greatest_title=" "
     for data in anime_list:
         try:
             if data["episodes"]> greatest:
@@ -76,4 +73,3 @@ def genre():
                 print(data["title"])
 
 genre()
-'''
