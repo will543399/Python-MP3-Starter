@@ -19,7 +19,7 @@ def titleprinting():
 titleprinting()
 
 
-    
+    '''
 
 
 
@@ -31,15 +31,13 @@ titleprinting()
 
 def average():
     total=0
-    tot=0
     for data in anime_list:
-        tot==data["score"]
-        total+=tot
-    total/len(anime_list)
-    print(total)
+        total+=data["score"]  
+    average=total//len(anime_list)
+    print(average)
 average()
 
-'''
+
 # ------------------------------------------------------------
 # Q3. Finding the maximum
 # Print the title and episode count of the anime that has the
@@ -47,7 +45,7 @@ average()
 # Hint: look closely at the "episodes" values. Does every
 # anime have a number?
 # ------------------------------------------------------------
-
+'''
 def titleprinting():
     
     greatest=0
@@ -71,8 +69,11 @@ titleprinting()
 # dictionary with a "name" key (for example, "Comedy").
 # Print the title of every anime that has the genre "Comedy".
 # ------------------------------------------------------------
-for data in anime_list:
-    x=0
-    for genre in data["producers"]:
-        if x in genre["genres"]:
-            print(data)
+def genre():
+    for data in anime_list:
+        for genre in data["genres"]:
+            if genre["name"]=="Comedy":
+                print(data["title"])
+
+genre()
+'''
