@@ -1,13 +1,39 @@
 #Load a file
 import pygame
-playlist= {
+import time
+playlist= [
+    {"name":"Jazz ",
+    "file":" 51604229-feel-good-jazz-groove-574580.mp3"},
+    {"name":"Upbeat",
+    "file":"audiocopper-upbeat-dance-pop-642415.mp3"},
+    {"name":"Epic",
+    "file":"trtasfiq-epic-gaming-instrumental-background-music-395069.mp3"}
     
-}
-def load():
-    pygame.mixer.music.load(playlist[0])
-load(filename) 
-load(fileobj, namehint="") 
-play(loops=0, start=0.0, fade_ms=0)
+]
+x=0
+
+""" pygame.init()
+pygame.mixer.init()
+pygame.mixer.music.load(playlist("name"))
+pygame.mixer.play() """
+pygame.init()
+pygame.mixer.init()
+while pygame.mixer.music.get_busy():
+    pygame.event.pump()
+def musicplay():
+    choose=input("Which one of our free songs do you want to play(Jazz,Upbeat,epic?").lower()
+#    buttonsay=input("Action- next,pause,preveous")
+    for music in playlist:
+        if choose.lower()==music["name"].lower():
+            pygame.mixer.music.load(playlist("name"))
+            pygame.mixer.play()
+musicplay()
+#        if buttonsay:
+
+            
+
+
+
 #play a file
 #number play
 #show a pic
