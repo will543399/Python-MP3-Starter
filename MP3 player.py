@@ -23,48 +23,29 @@ wil = tk.Tk()
 wil.title("Welcome to music")
 wil.configure(bg="#99bcf1")
 wil.geometry("340x560")
-album = tk.Label(wil,bg="#99f1bb")
+album = tk.Label(wil,bg="#99f1bb",text="Music choice")
 album.pack(pady=(25))
 nowplaying=tk.Label
 card = tk.Frame(wil, bg="white", relief="groove", bd=2)
 card.pack(padx=20, pady=10, fill="x") 
-tk.Label(card, text="Musics", bg="#99ncw2").grid(row=1, column=0, sticky="e", padx=8, pady=8)
-email_entry = tk.Entry(card, width=22)
-email_entry.grid(row=1, column=1, padx=8, pady=8)
+tk.Label(card, text="Music:", bg="Purple",font=('Arial',31,'bold')).grid(row=0, column=40, sticky="w", padx=20, pady=8)
+tk.Label(card, text="Jazz", bg="Purple",font=('Arial',21,'bold')).grid(row=240, column=40, sticky="e", padx=8, pady=8)
+tk.Label(card, text="Pop", bg="Purple",font=('Arial',21,'bold')).grid(row=80, column=40, sticky="e", padx=8, pady=8)
+tk.Label(card, text="Epic", bg="Purple",font=('Arial',21,'bold')).grid(row=160, column=40, sticky="e", padx=8, pady=8)
 
 def on_click():
     wil.config(text="Button clicked!")
 
 
 btn = tk.Button(wil, text="Click", command=on_click)
-btn.pack()
-'''
-card = tk.Frame(wil, bg="white", relief="groove", bd=2)
-card.pack(padx=20, pady=10, fill="x")
+btn.pack(side="left", padx=8)
+btn = tk.Button(wil, text="Click", command=on_click)
+btn.pack(side="top", padx=8)
+btn = tk.Button(wil, text="Click", command=on_click)
+btn.pack(side="bottom", padx=8)
 
-
-tk.Label(card, text="Name:", bg="white").grid(row=0, column=0, sticky="e", padx=8, pady=8)
-name_entry = tk.Entry(card, width=22)
-name_entry.grid(row=0, column=1, padx=8, pady=8)
-
-tk.Label(card, text="Email:", bg="white").grid(row=1, column=0, sticky="e", padx=8, pady=8)
-email_entry = tk.Entry(card, width=22)
-email_entry.grid(row=1, column=1, padx=8, pady=8)
-
-submit = tk.Button(
-    wil, text="Press to continue",
-    font=("Arial", 12, "bold"),
-    bg="#2b6cb0", fg="white",
-    activebackground="#1a4a80", activeforeground="white",
-    cursor="hand2", padx=20, pady=4,
-)
-submit.pack(pady=10)
-'''
 wil.mainloop()
-""" pygame.init()
-pygame.mixer.init()
-pygame.mixer.music.load(playlist("name"))
-pygame.mixer.play() """
+
 pygame.init()
 pygame.mixer.init()
 def musicplay():
@@ -79,6 +60,20 @@ def musicplay():
             while pygame.mixer.music.get_busy():
                 time.sleep(1)
                 pygame.mixer.music.get_volume()
+for music in playlist:
+    tk.Button(
+        wil,
+        text=music["song_name"],
+        width=26,
+        bg="#99f1bb",
+        fg="black",
+        relief="groove",
+        font=('Arial',11,'bold'),
+        command=lambda f=music['music_file'],n=music['music_name'],i=music['image_file']:musicplay(f,n,i)
+        ).pack(side=" ",padx=10,pady=10)
+
+
+
 
 musicplay()
 """ def choice():
