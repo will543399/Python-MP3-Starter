@@ -11,9 +11,11 @@ playlist= [
 x=0
 
 def play_music(file, name):
-    pygame.mixer.music.load(file)
-    pygame.mixer.music.play()
-    nowplaying.config(text=f"Now Playing: {name}")
+        pygame.mixer.music.load(file)
+        pygame.mixer.music.play()
+        nowplaying.config(text=f"Now Playing: {name}")
+    
+play_music('Jazz','Jazz.mp3')
 
 def pause_music():
     pygame.mixer.music.pause()
@@ -59,7 +61,7 @@ def musicplay(file, name, image):
     pygame.mixer.music.play()
     print(f"Playing: {name}")
 '''
-#    buttonsay=input("Action- next,pause,preveous")
+
 play = tk.Label(
     wil,
     text="Which one of our free songs do you want to play?",
@@ -68,16 +70,9 @@ play = tk.Label(
     font=("Arial", 20, "bold")
 )
 nowplaying.pack(pady=18, anchor="center")
-choose=input("Which one of our free songs do you want to play").lower()
-for music in playlist:
 
-    if choose.lower() == music["name"].lower():
-        pygame.mixer.music.load(music["file"])
-        pygame.mixer.music.play()
-        print(f"Playing:{music['name']}")
-        while pygame.mixer.music.get_busy():
-            time.sleep(1)
-            pygame.mixer.music.get_volume()
+
+
 
 
 
@@ -90,19 +85,10 @@ for music in playlist:
         fg="black",
         relief="groove",
         font=('Arial',31, 'bold'),
-        command=lambda m=music: play_music(playlist["file"], playlist["name"])
+        command=lambda n = "name", f = "file": play_music(music["file"], music["name"])
     ).pack(padx=10, pady=10)
 
-""" tk.Button(controls, text="Pause", width=10, command=pause_music).grid(row=0, column=0, padx=5)
-tk.Button(controls, text="Unpause", width=10, command=unpause_music).grid(row=0, column=1, padx=5)
-tk.Button(controls, text="Stop", width=10, command=stop_music).grid(row=0, column=2, padx=5) 
 
-musicplay()
-def choice():
-    musicplay()
-    if #user presses a button called stop:
-    stop_music() """
-    
     
 
 
